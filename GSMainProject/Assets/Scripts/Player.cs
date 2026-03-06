@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-    public int maxHealth;
-    public int currentHealth;
+    [SerializeField] private float maxHealth;
+    public float currentHealth;
     public Health health;
+    public Shield shield;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,8 +18,6 @@ public class PlayerStats : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        health.setHealth(currentHealth);
-
         // Debugging code to test health changes
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -32,12 +31,20 @@ public class PlayerStats : MonoBehaviour
         {
             takeDamage(10);
         }
+        if (Input.GetKeyDown(KeyCode.B))
+        {
+            addArmor(10);
+        }
     }
 
     // Method to take damage
     public void takeDamage(int damage)
     {
-        currentHealth -= damage;
+        float finalDamage = shield.damageReduction(damage);
+        currentHealth -= finalDamage;
+        health.setHealth(currentHealth);
+        Debug.Log("Player took " + finalDamage + " damage.");
+        
         if (currentHealth <= 0)
         {
             currentHealth = 0;
@@ -49,10 +56,20 @@ public class PlayerStats : MonoBehaviour
     public void heal(int healAmount)
     {
         currentHealth += healAmount;
+        health.setHealth(currentHealth);
+        Debug.Log("Player healed for " + healAmount + " health.");
+        
         if (currentHealth > maxHealth)
         {
             currentHealth = maxHealth;
             Debug.Log("Player is at max health");
         }
+    }
+
+    // Method to add armor to the player
+    public void addArmor(float amount)
+    {
+        shield.addArmor(amount);
+        Debug.Log("Player's shield increased by " + amount);
     }
 }
