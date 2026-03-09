@@ -3,22 +3,34 @@ using TMPro;
 
 public class Shield : MonoBehaviour
 {
-    [SerializeField] private float shield;
+    public PlayerStats player;
+    [SerializeField] private int shield;
     [SerializeField] private TextMeshProUGUI shieldText;
-
+    [SerializeField] private bool isPlayer;
     void Update()
     {
         shieldText.text = shield.ToString();
+        if (isPlayer && Input.GetKeyDown(KeyCode.K))
+        {
+            addArmor(10);
+            Debug.Log("Player's shield increased by 10.");
+        }
+        else if (!isPlayer && Input.GetKeyDown(KeyCode.U))
+        {
+            addArmor(10);
+            Debug.Log("Test Dummy's shield increased by 10.");
+        }
     }
 
-    public float damageReduction(float damage)
+    // Method to calculate damage reduction based on the shield value
+    public float damageReduction(int damage)
     {
-        float reducedDamage = damage - (damage * (shield / 100f));
-        Mathf.Round(reducedDamage);
+        int reducedDamage = Mathf.RoundToInt(damage - (damage * (shield / 100f)));
         return reducedDamage;
     }
 
-    public void addArmor(float amount)
+    // Method to add armor to the shield
+    public void addArmor(int amount)
     {
         shield += amount;
     }
