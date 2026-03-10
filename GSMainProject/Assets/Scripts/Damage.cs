@@ -23,6 +23,7 @@ public class Damage : MonoBehaviour
             Debug.Log("Player's attack increased by 10.");
         }
     }
+    // MOVE ESLE
 
     // Method to calculate and deal damage, considering the target's shield
     public int dealDamage(int amount, Shield targetShield)

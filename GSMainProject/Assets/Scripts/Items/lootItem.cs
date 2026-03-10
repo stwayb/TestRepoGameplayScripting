@@ -8,8 +8,8 @@ public ItemBase baseData;
     public string itemName;
     
     // Item stat rolls
-    public float totalDamage; // Base damage + affix bonuses
-    public float attackSpeed; // Base attack speed + affix bonuses
+    public float totalDamage; // Base damage
+    public float attackSpeed; // Base attack speed
 
     public void Generate(ItemBase baseToUse, int rarityLevel) {
         baseData = baseToUse;

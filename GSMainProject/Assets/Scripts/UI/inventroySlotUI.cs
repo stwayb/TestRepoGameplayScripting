@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+using System.Text;
 using UnityEngine.EventSystems;
 
 public class inventorySlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler

@@ -15,7 +15,7 @@ public class EnemyScript : MonoBehaviour
         float enemyHealth = health * enemyDefense;
     }
 
-    void TakeDamage()
+    public void TakeDamage()
     {
         //enemyHealth -= playerAttack; //player attack is place holder for now
     }

@@ -45,12 +45,13 @@ public class mainManager : MonoBehaviour
         {
             equippedItems.Add(itemToEquip);
             inventory.Remove(itemToEquip);
+            updatePlayerStats();
             OnInventoryUpdated?.Invoke(); 
             OnEquipmentUpdated?.Invoke();
         }
     }
 
-    public void updateStats()
+    public void updatePlayerStats()
     {
         // base stats
         health = 100;
@@ -78,8 +79,13 @@ public class mainManager : MonoBehaviour
             if (inventory.Count > 0 && equippedItems.Count < 5)
             {
                 EquipItem(inventory[0]);
-                updateStats();
             }
+        }
+
+
+        if (Input.GetKeyDown(KeyCode.U))
+        {
+            
         }
     }
 }
