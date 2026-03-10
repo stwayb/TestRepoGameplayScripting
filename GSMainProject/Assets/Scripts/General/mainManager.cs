@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using UnityEngine.InputSystem.Composites;
+using UnityEngine.SceneManagement;
 
 public class mainManager : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class mainManager : MonoBehaviour
     public float atkDmg = 10;
     public float atkSpd = 1;
 
+    public PlayerStats playerStats;
+    public PlayerStats enemyStats;
 
     public List<lootItem> inventory = new List<lootItem>();
 
@@ -63,6 +66,9 @@ public class mainManager : MonoBehaviour
             atkDmg += item.totalDamage;
             atkSpd += item.attackSpeed;
         }
+
+        playerStats.setMaxHealth(maxHealth);
+        playerStats.setAttack(atkDmg);
     }
 
     void Update()
@@ -81,11 +87,28 @@ public class mainManager : MonoBehaviour
                 EquipItem(inventory[0]);
             }
         }
-
-
-        if (Input.GetKeyDown(KeyCode.U))
+        if (Input.GetKeyDown(KeyCode.I))
         {
-            
+            foreach (lootItem item in inventory)
+            {
+                Debug.Log("Inventory Item: " + item.itemName);
+            }
+        }
+
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            equippedItems = new List<lootItem>();
+            inventory = new List<lootItem>();
+
+            updatePlayerStats();
+
+            enemyStats.currentHealth = enemyStats.maxHealth;
+
+            enemyStats.health.setHealth(enemyStats.currentHealth);
+
+            OnInventoryUpdated?.Invoke(); 
+            OnEquipmentUpdated?.Invoke();
         }
     }
 }

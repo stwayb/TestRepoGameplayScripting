@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-    [SerializeField] private int maxHealth;
+    [SerializeField] public int maxHealth;
     public int currentHealth;
     public int attack;
     public Health health;
@@ -43,4 +43,15 @@ public class PlayerStats : MonoBehaviour
             Debug.Log("Player is at max health");
         }
     }
+
+
+    public void setAttack(float amount)
+    {
+        attack = (int)amount;
+    }
+    public void setMaxHealth(float amount)
+    {
+        maxHealth = (int)amount;
+    }
+
 }

@@ -5,12 +5,10 @@ public class Damage : MonoBehaviour
 {
     public PlayerStats player;
     public PlayerStats enemy;
-    [SerializeField] private TextMeshProUGUI attackText;
 
     // Update is called once per frame
     void Update()
     {
-        attackText.text = "Attack: " + player.attack.ToString();
 
         if (Input.GetKeyDown(KeyCode.J))
         {
