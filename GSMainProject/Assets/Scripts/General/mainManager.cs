@@ -6,6 +6,7 @@ using UnityEngine.InputSystem.Composites;
 public class mainManager : MonoBehaviour
 {
     public float health = 100;
+    public float maxHealth = 100;
     public float atkDmg = 10;
     public float atkSpd = 1;
 
