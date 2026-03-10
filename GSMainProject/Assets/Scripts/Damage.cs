@@ -4,7 +4,7 @@ using TMPro;
 public class Damage : MonoBehaviour
 {
     public PlayerStats player;
-    public PlayerStats testDummy;
+    public PlayerStats enemy;
     [SerializeField] private TextMeshProUGUI attackText;
 
     // Update is called once per frame
@@ -14,10 +14,10 @@ public class Damage : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.J))
         {
-            int finalDamage = dealDamage(player.attack, testDummy.shield);
-            testDummy.takeDamage(finalDamage);
+            int finalDamage = dealDamage(player.attack, enemy.shield);
+            enemy.takeDamage(finalDamage);
         }
-        if (Input.GetKeyDown(KeyCode.L))
+        if (Input.GetKeyDown(KeyCode.M))
         {
             increaseAttack(10);
             Debug.Log("Player's attack increased by 10.");
