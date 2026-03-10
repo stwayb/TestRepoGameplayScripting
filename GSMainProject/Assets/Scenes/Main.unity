@@ -1282,8 +1282,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86150f9376e4fd546960d510be69c05b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerStats: {fileID: 0}
   healthBar: {fileID: 789990185}
   healthText: {fileID: 796552124}
+  isPlayer: 0
 --- !u!1 &796552122
 GameObject:
   m_ObjectHideFlags: 0
@@ -1466,8 +1468,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b38c22d8fe043ef4ebb1da190a0abd71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 0}
   shield: 0
   shieldText: {fileID: 1525202591}
+  isPlayer: 1
 --- !u!1 &821638302
 GameObject:
   m_ObjectHideFlags: 0
@@ -2064,7 +2068,7 @@ GameObject:
   - component: {fileID: 1226020318}
   - component: {fileID: 1226020317}
   m_Layer: 5
-  m_Name: HealthBar
+  m_Name: EnemyHealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2104,8 +2108,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86150f9376e4fd546960d510be69c05b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerStats: {fileID: 0}
   healthBar: {fileID: 1226020318}
   healthText: {fileID: 137155222}
+  isPlayer: 0
 --- !u!114 &1226020318
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2205,6 +2211,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   currentHealth: 0
+  attack: 10
   health: {fileID: 789990186}
   shield: {fileID: 820448416}
 --- !u!1 &1413385034
@@ -2218,7 +2225,7 @@ GameObject:
   - component: {fileID: 1413385035}
   - component: {fileID: 1413385036}
   m_Layer: 0
-  m_Name: Shield
+  m_Name: EnemyShield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2253,8 +2260,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b38c22d8fe043ef4ebb1da190a0abd71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 0}
   shield: 0
   shieldText: {fileID: 20699561}
+  isPlayer: 0
 --- !u!1 &1468384471
 GameObject:
   m_ObjectHideFlags: 0
@@ -2619,6 +2628,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   currentHealth: 0
+  attack: 10
   health: {fileID: 1226020317}
   shield: {fileID: 1413385036}
 --- !u!1 &1775712112
@@ -2778,6 +2788,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 100
+  maxHealth: 100
   atkDmg: 10
   atkSpd: 1
   inventory: []
