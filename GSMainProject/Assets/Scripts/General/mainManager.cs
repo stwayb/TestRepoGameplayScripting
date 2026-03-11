@@ -102,10 +102,13 @@ public class mainManager : MonoBehaviour
             inventory = new List<lootItem>();
 
             updatePlayerStats();
+            playerStats.shield.setShield(0);
+
 
             enemyStats.currentHealth = enemyStats.maxHealth;
-
             enemyStats.health.setHealth(enemyStats.currentHealth);
+            enemyStats.shield.setShield(0);
+
 
             OnInventoryUpdated?.Invoke(); 
             OnEquipmentUpdated?.Invoke();

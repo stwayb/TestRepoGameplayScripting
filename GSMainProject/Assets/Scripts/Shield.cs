@@ -34,4 +34,9 @@ public class Shield : MonoBehaviour
     {
         shield += amount;
     }
+
+    public void setShield(float amount)
+    {
+        shield = (int)amount;
+    }
 }

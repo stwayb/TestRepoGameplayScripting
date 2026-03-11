@@ -3572,6 +3572,7 @@ MonoBehaviour:
   atkDmg: 10
   atkSpd: 1
   playerStats: {fileID: 1397605062}
+  enemyStats: {fileID: 1579126094}
   inventory: []
   equippedItems: []
 --- !u!4 &2007258924
