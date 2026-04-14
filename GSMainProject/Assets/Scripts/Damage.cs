@@ -13,7 +13,15 @@ public class Damage : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.J))
         {
             int finalDamage = dealDamage(player.attack, enemy.shield);
-            enemy.takeDamage(finalDamage);
+            enemy.takeDamage(finalDamage, StatusEffects.DamageType.normal);
+            endOfPlayerAction();
+        }
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            // apply poison
+            int finalDamage = dealDamage(player.attack, enemy.shield);
+            enemy.takeDamage(finalDamage, StatusEffects.DamageType.poison);
+            endOfPlayerAction();
         }
         if (Input.GetKeyDown(KeyCode.M))
         {
@@ -35,5 +43,9 @@ public class Damage : MonoBehaviour
     public void increaseAttack(int amount)
     {
         player.attack += amount;
+    }
+    void endOfPlayerAction()
+    {
+        enemy.GetComponent<StatusEffects>().playerAction();
     }
 }

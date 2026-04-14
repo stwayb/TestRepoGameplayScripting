@@ -2,24 +2,41 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
+    public StatusEffects statusEffects;
     [SerializeField] public int maxHealth;
     public int currentHealth;
     public int attack;
     public Health health;
     public Shield shield;
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        statusEffects = GetComponent<StatusEffects>();
         // Initialize health
         currentHealth = maxHealth;
         health.setMaxHealth(maxHealth);
     }
 
-    // Method to handle taking damage
-    public void takeDamage(int amount)
+    public float getCurrentHealth()
+    {
+        return currentHealth;
+    }
+    public void decreaseHealth(int amount)
     {
         currentHealth -= amount;
+    }
+    public void increaseHealth(int amount)
+    {
+        currentHealth += amount;
+    }
+
+    // Method to handle taking damage
+    public void takeDamage(int amount, StatusEffects.DamageType damageType)
+    {
+        decreaseHealth(amount);
+        statusEffects.handleStatusEffects(damageType);
         health.setHealth(currentHealth);
         Debug.Log("Test Dummy took " + amount + " damage.");
         
@@ -33,7 +50,7 @@ public class PlayerStats : MonoBehaviour
     // Method to heal the player
     public void heal(int healAmount)
     {
-        currentHealth += healAmount;
+        increaseHealth(healAmount);
         health.setHealth(currentHealth);
         Debug.Log("Player healed for " + healAmount + " health.");
         
