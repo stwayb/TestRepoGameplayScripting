@@ -9,20 +9,21 @@ public class Damage : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        // Normal attack
         if (Input.GetKeyDown(KeyCode.J))
         {
             int finalDamage = dealDamage(player.attack, enemy.shield);
             enemy.takeDamage(finalDamage, StatusEffects.DamageType.normal);
-            applyPlayerAction();
+            EndTurn();
         }
+        // Posion Attack
         if (Input.GetKeyDown(KeyCode.P))
         {
             // apply poison
             int finalDamage = dealDamage(player.attack, enemy.shield);
             enemy.takeDamage(finalDamage, StatusEffects.DamageType.poison);
-            applyPlayerAction();
         }
+        // Increase Attack
         if (Input.GetKeyDown(KeyCode.M))
         {
             increaseAttack(10);
@@ -44,8 +45,9 @@ public class Damage : MonoBehaviour
     {
         player.attack += amount;
     }
-    public void applyPlayerAction()
+    public void EndTurn()
     {
-        enemy.GetComponent<StatusEffects>().playerAction();
+        //enemy.GetComponent<StatusEffects>().playerAction();
+        enemy.statusEffects.playerAction();
     }
 }

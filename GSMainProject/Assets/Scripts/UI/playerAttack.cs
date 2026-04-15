@@ -14,7 +14,7 @@ public class playerAttack : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         {
             int finalDamage = damageScript.dealDamage(player.attack, enemy.shield);
             enemy.takeDamage(finalDamage, StatusEffects.DamageType.normal);
-            damageScript.applyPlayerAction();
+            damageScript.EndTurn();
         }
     }
 
