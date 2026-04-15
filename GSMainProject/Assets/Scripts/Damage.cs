@@ -16,12 +16,21 @@ public class Damage : MonoBehaviour
             enemy.takeDamage(finalDamage, StatusEffects.DamageType.normal);
             EndTurn();
         }
-        // Posion Attack
+        // Apply Poison
         if (Input.GetKeyDown(KeyCode.P))
         {
             // apply poison
             int finalDamage = dealDamage(player.attack, enemy.shield);
             enemy.takeDamage(finalDamage, StatusEffects.DamageType.poison);
+            EndTurn();
+        }
+        // Apply Bleed
+        if (Input.GetKeyDown(KeyCode.B))
+        {
+            // apply bleed
+            int finalDamage = dealDamage(player.attack, enemy.shield);
+            enemy.takeDamage(finalDamage, StatusEffects.DamageType.bleed);
+            EndTurn();
         }
         // Increase Attack
         if (Input.GetKeyDown(KeyCode.M))
@@ -47,7 +56,6 @@ public class Damage : MonoBehaviour
     }
     public void EndTurn()
     {
-        //enemy.GetComponent<StatusEffects>().playerAction();
         enemy.statusEffects.playerAction();
     }
 }
