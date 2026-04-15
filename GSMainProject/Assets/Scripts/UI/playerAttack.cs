@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class playerAttack : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class playerAttack : MonoBehaviour, IPointerClickHandler
 {
     public PlayerStats player;
     public PlayerStats enemy;
@@ -12,15 +12,5 @@ public class playerAttack : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         int finalDamage = damageScript.dealDamage(player.attack, enemy.shield);
         enemy.takeDamage(finalDamage, StatusEffects.DamageType.normal);
         damageScript.EndTurn();
-    }
-
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        Debug.Log("Pointer Enter");
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        Debug.Log("Pointer Exit");
     }
 }
