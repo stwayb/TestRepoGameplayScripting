@@ -47,12 +47,13 @@ public class StatusEffects : MonoBehaviour
         {   
             isPoisoned = true;
             poisonCounter  = poisonDuration;
-            poisonIcon.enabled = true;
+            poisonIcon.gameObject.SetActive(true);
         }
         else
         {
             poisonCounter += 1; // posion stack
         }
+        poisonText.text = poisonCounter.ToString();
         Debug.Log("Poison effect applied!");
     }
     public void playerAction()
@@ -62,7 +63,9 @@ public class StatusEffects : MonoBehaviour
         playerStats.decreaseHealth(poisonDamage);
         playerStats.health.setHealth(playerStats.currentHealth); // Update UI health bar
         Debug.Log("Dummy takes " + poisonDamage + " poison damage. Remaining health: " + playerStats.getCurrentHealth());
+        
         poisonCounter--;
+        poisonText.text = poisonCounter.ToString();
 
         if (poisonCounter <= 0)
         {
@@ -74,6 +77,7 @@ public class StatusEffects : MonoBehaviour
     {
         isPoisoned = false;
         poisonCounter = 0;
-        poisonIcon.enabled = false;
+        poisonIcon.gameObject.SetActive(false);
+        poisonText.text = "";
     }
 }
