@@ -16,5 +16,5 @@ MonoBehaviour:
   damage: 3
   attackSpeed: 1
   itemLevel: 12
-  itemType: Weapon
-  icon: {fileID: 21300000, guid: f553e23594fc3b74fb5c3bb9899665ce, type: 3}
+  itemType: Armor
+  icon: {fileID: 21300000, guid: 6f968422d85334249b8c7674719bd0f1, type: 3}

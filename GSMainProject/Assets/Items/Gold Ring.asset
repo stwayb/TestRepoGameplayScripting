@@ -16,5 +16,5 @@ MonoBehaviour:
   damage: 3
   attackSpeed: 1
   itemLevel: 12
-  itemType: Weapon
-  icon: {fileID: 21300000, guid: f553e23594fc3b74fb5c3bb9899665ce, type: 3}
+  itemType: Ring
+  icon: {fileID: 21300000, guid: 3dbce1b203dfebb4298b2743ba320ee9, type: 3}
