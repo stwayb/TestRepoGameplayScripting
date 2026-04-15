@@ -49,14 +49,15 @@ public class inventorySlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExit
     {
         if (itemData.isEquipped)
         {
-            if (mainManager.Instance.inventory.Count < 20 && mainManager.Instance.equippedItems.Count > 0)
+            if (!CheckIfFull(itemData.itemType, false))
             {
                 mainManager.Instance.UnequipItem(itemData);
             }
             return; 
         }
-        if (mainManager.Instance.inventory.Count > 0 && mainManager.Instance.equippedItems.Count < 5)
+        if (!CheckIfFull(itemData.itemType, true))
         {
+            Debug.Log(itemData.itemName);
             mainManager.Instance.EquipItem(itemData);
         }
     }
@@ -64,10 +65,34 @@ public class inventorySlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExit
     private void HandleRightClick()
     {
         if (itemData.isEquipped)
-        if (mainManager.Instance.inventory.Count < 20 && mainManager.Instance.equippedItems.Count > 0)
+        if (!CheckIfFull(itemData.itemType, false))
         {
             mainManager.Instance.UnequipItem(itemData);
         }
+    }
+
+    private bool CheckIfFull(string itemType, bool equipping)
+    {
+        if (equipping)
+        {
+                if (itemType == "Weapon")
+                {
+                    return mainManager.Instance.equippedWeapons.Count >= 2;
+                }
+                else if (itemType == "Armor")
+                {
+                    return mainManager.Instance.equippedArmor.Count >= 1;
+                }
+                else if (itemType == "Ring")
+                {
+                    return mainManager.Instance.equippedRings.Count >= 2;
+                }
+        }
+        if (!equipping)
+        {
+                return mainManager.Instance.inventory.Count >= 20;
+        }
+        return false;
     }
 }
 

@@ -16,4 +16,5 @@ MonoBehaviour:
   damage: 2
   attackSpeed: 3
   itemLevel: 25
+  itemType: Weapon
   icon: {fileID: 21300000, guid: e090cdc56698db4418b1ee1aff6c9797, type: 3}

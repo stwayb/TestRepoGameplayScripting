@@ -6,6 +6,7 @@ public class equippedUIManager : MonoBehaviour
 {
     public GameObject slotPrefab;
     public Transform gridParent;
+    public string itemType; // "Weapon", "Armor", "Ring", etc.
 
     private void OnEnable()
     {
@@ -26,11 +27,29 @@ public class equippedUIManager : MonoBehaviour
             Destroy(child.gameObject);
         }
 
-        //repopulates it with the current Equipped items
-        foreach (lootItem item in mainManager.Instance.equippedItems)
+        if (itemType == "Weapon")
         {
-            GameObject newSlot = Instantiate(slotPrefab, gridParent);
-            newSlot.GetComponent<inventorySlotUI>().DisplayItem(item);
+            foreach (lootItem item in mainManager.Instance.equippedWeapons)
+            {
+                GameObject newSlot = Instantiate(slotPrefab, gridParent);
+                newSlot.GetComponent<inventorySlotUI>().DisplayItem(item);
+            }
+        }
+        else if (itemType == "Armor")
+        {
+            foreach (lootItem item in mainManager.Instance.equippedArmor)
+            {
+                GameObject newSlot = Instantiate(slotPrefab, gridParent);
+                newSlot.GetComponent<inventorySlotUI>().DisplayItem(item);
+            }
+        }
+        else if (itemType == "Ring")
+        {
+            foreach (lootItem item in mainManager.Instance.equippedRings)
+            {
+                GameObject newSlot = Instantiate(slotPrefab, gridParent);
+                newSlot.GetComponent<inventorySlotUI>().DisplayItem(item);
+            }
         }
     }
 }
