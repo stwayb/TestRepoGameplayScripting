@@ -16,7 +16,10 @@ public class mainManager : MonoBehaviour
 
     public List<lootItem> inventory = new List<lootItem>();
 
-    public List<lootItem> equippedItems = new List<lootItem>();
+    public List<lootItem> equippedWeapons = new List<lootItem>();
+    public List<lootItem> equippedArmor = new List<lootItem>();
+    public List<lootItem> equippedRings = new List<lootItem>();
+
 
     public static event Action OnInventoryUpdated;
     public static event Action OnEquipmentUpdated;
@@ -46,7 +49,19 @@ public class mainManager : MonoBehaviour
     {
         if (inventory.Contains(itemToEquip))
         {
-            equippedItems.Add(itemToEquip);
+            itemToEquip.isEquipped = true;
+            if (itemToEquip.itemType == "Weapon")
+            {
+                equippedWeapons.Add(itemToEquip);
+            }
+            else if (itemToEquip.itemType == "Armor")
+            {
+                equippedArmor.Add(itemToEquip);
+            }
+            else if (itemToEquip.itemType == "Ring")
+            {
+                equippedRings.Add(itemToEquip);
+            }
             inventory.Remove(itemToEquip);
             updatePlayerStats();
             OnInventoryUpdated?.Invoke(); 
@@ -54,6 +69,29 @@ public class mainManager : MonoBehaviour
         }
     }
 
+    public void UnequipItem(lootItem itemToUnequip)
+    {
+        if (equippedWeapons.Contains(itemToUnequip) || equippedArmor.Contains(itemToUnequip) || equippedRings.Contains(itemToUnequip))
+        {
+            itemToUnequip.isEquipped = false;
+            inventory.Add(itemToUnequip);
+            if (itemToUnequip.itemType == "Weapon")
+            {
+                equippedWeapons.Remove(itemToUnequip);
+            }
+            else if (itemToUnequip.itemType == "Armor")
+            {
+                equippedArmor.Remove(itemToUnequip);
+            }
+            else if (itemToUnequip.itemType == "Ring")
+            {
+                equippedRings.Remove(itemToUnequip);
+            }
+            updatePlayerStats();
+            OnInventoryUpdated?.Invoke(); 
+            OnEquipmentUpdated?.Invoke();
+        }
+    }
     public void updatePlayerStats()
     {
         // base stats
@@ -61,7 +99,17 @@ public class mainManager : MonoBehaviour
         atkDmg = 10;
         atkSpd = 1;
 
-        foreach (lootItem item in equippedItems)
+        foreach (lootItem item in equippedWeapons)
+        {
+            atkDmg += item.totalDamage;
+            atkSpd += item.attackSpeed;
+        }
+        foreach (lootItem item in equippedArmor)
+        {
+            atkDmg += item.totalDamage;
+            atkSpd += item.attackSpeed;
+        }
+        foreach (lootItem item in equippedRings)
         {
             atkDmg += item.totalDamage;
             atkSpd += item.attackSpeed;
@@ -80,25 +128,12 @@ public class mainManager : MonoBehaviour
                 FindAnyObjectByType<generateLoot>().DropLoot();
             } 
         }
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            if (inventory.Count > 0 && equippedItems.Count < 5)
-            {
-                EquipItem(inventory[0]);
-            }
-        }
-        if (Input.GetKeyDown(KeyCode.I))
-        {
-            foreach (lootItem item in inventory)
-            {
-                Debug.Log("Inventory Item: " + item.itemName);
-            }
-        }
-
 
         if (Input.GetKeyDown(KeyCode.R))
         {
-            equippedItems = new List<lootItem>();
+            equippedWeapons = new List<lootItem>();
+            equippedArmor = new List<lootItem>();
+            equippedRings = new List<lootItem>();
             inventory = new List<lootItem>();
 
             updatePlayerStats();
