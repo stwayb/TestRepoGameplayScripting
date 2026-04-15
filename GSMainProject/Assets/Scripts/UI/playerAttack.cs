@@ -16,4 +16,14 @@ public class playerAttack : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
             endOfPlayerAction();
         }
     }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        Debug.Log("Pointer Enter");
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        Debug.Log("Pointer Exit");
+    }
 }

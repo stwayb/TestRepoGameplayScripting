@@ -44,7 +44,7 @@ public class Damage : MonoBehaviour
     {
         player.attack += amount;
     }
-    void endOfPlayerAction()
+    public void applyPlayerAction()
     {
         enemy.GetComponent<StatusEffects>().playerAction();
     }
