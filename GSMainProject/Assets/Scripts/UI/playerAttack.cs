@@ -9,10 +9,9 @@ public class playerAttack : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void OnPointerClick(PointerEventData eventData)
     {
-        Debug.Log("Right Clicked");
         int finalDamage = damageScript.dealDamage(player.attack, enemy.shield);
         enemy.takeDamage(finalDamage, StatusEffects.DamageType.normal);
-        damageScript.applyPlayerAction();
+        damageScript.EndTurn();
     }
 
     public void OnPointerEnter(PointerEventData eventData)

@@ -60,8 +60,9 @@ public class StatusEffects : MonoBehaviour
         if (!isPoisoned) return;
 
         playerStats.decreaseHealth(poisonDamage);
-        poisonCounter--;
+        playerStats.health.setHealth(playerStats.currentHealth); // Update UI health bar
         Debug.Log("Dummy takes " + poisonDamage + " poison damage. Remaining health: " + playerStats.getCurrentHealth());
+        poisonCounter--;
 
         if (poisonCounter <= 0)
         {
