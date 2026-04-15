@@ -14,14 +14,14 @@ public class Damage : MonoBehaviour
         {
             int finalDamage = dealDamage(player.attack, enemy.shield);
             enemy.takeDamage(finalDamage, StatusEffects.DamageType.normal);
-            endOfPlayerAction();
+            applyPlayerAction();
         }
         if (Input.GetKeyDown(KeyCode.P))
         {
             // apply poison
             int finalDamage = dealDamage(player.attack, enemy.shield);
             enemy.takeDamage(finalDamage, StatusEffects.DamageType.poison);
-            endOfPlayerAction();
+            applyPlayerAction();
         }
         if (Input.GetKeyDown(KeyCode.M))
         {
