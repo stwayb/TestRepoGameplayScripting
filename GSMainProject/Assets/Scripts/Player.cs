@@ -8,6 +8,7 @@ public class PlayerStats : MonoBehaviour
     public int attack;
     public Health health;
     public Shield shield;
+    public bool isPlayer = true; // Flag to identify if this is the player or an enemy
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -69,6 +70,10 @@ public class PlayerStats : MonoBehaviour
     public void setMaxHealth(float amount)
     {
         maxHealth = (int)amount;
+    }
+    public void setShield(float amount)
+    {
+        shield.setShield((int)amount);
     }
 
 }

@@ -20,6 +20,8 @@ public class mainManager : MonoBehaviour
     public List<lootItem> equippedArmor = new List<lootItem>();
     public List<lootItem> equippedRings = new List<lootItem>();
 
+    public List<enemyType> possibleEnemies;
+
 
     public static event Action OnInventoryUpdated;
     public static event Action OnEquipmentUpdated;
@@ -92,6 +94,24 @@ public class mainManager : MonoBehaviour
             OnEquipmentUpdated?.Invoke();
         }
     }
+
+    public void DefeatEnemy()
+    {
+        enemyType randomEnemy = possibleEnemies[UnityEngine.Random.Range(0, possibleEnemies.Count)];
+        enemyStats.setMaxHealth(randomEnemy.health);
+        enemyStats.setShield(randomEnemy.shield);
+        GameObject enemyDisplay = GameObject.FindWithTag("EnemyDisplay");
+        if (enemyDisplay != null)
+        {
+            SpriteRenderer sr = enemyDisplay.GetComponent<SpriteRenderer>();
+            if (sr != null)
+            {
+                sr.sprite = randomEnemy.enemyIcon;
+            }
+        }
+        enemyStats.currentHealth = enemyStats.maxHealth;
+    }
+
     public void updatePlayerStats()
     {
         // base stats
@@ -118,6 +138,8 @@ public class mainManager : MonoBehaviour
         playerStats.setMaxHealth(maxHealth);
         playerStats.setAttack(atkDmg);
     }
+
+
 
     void Update()
     {

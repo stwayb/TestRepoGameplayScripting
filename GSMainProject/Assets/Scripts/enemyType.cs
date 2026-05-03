@@ -7,5 +7,5 @@ public class enemyType : ScriptableObject
     public string enemyName;
     public float health;
     public float shield;
-    public Sprite EnemyIcon; 
+    public Sprite enemyIcon; 
 }
