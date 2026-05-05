@@ -14,7 +14,7 @@ public ItemBase baseData;
     public string itemType; // "Weapon", "Armor", "Ring", etc.
 
 
-    public void Generate(ItemBase baseToUse, int rarityLevel) {
+    public void Generate(ItemBase baseToUse, float rarityLevel) {
         baseData = baseToUse;
         itemType = baseData.itemType;
         totalDamage = baseData.damage + (rarityLevel * baseData.damage * 0.1f);

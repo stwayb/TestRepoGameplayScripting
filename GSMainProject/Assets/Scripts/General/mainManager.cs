@@ -4,6 +4,7 @@ using System;
 using UnityEngine.InputSystem.Composites;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEditor.SceneManagement;
 
 public class mainManager : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class mainManager : MonoBehaviour
     public float atkDmg = 10;
     public float atkSpd = 1;
     private float difficultyMultiplier = 1.0f;
+    private int Stage = 1;
 
     public PlayerStats playerStats;
     public PlayerStats enemyStats;
@@ -24,6 +26,7 @@ public class mainManager : MonoBehaviour
 
     public List<enemyType> possibleEnemies;
     [SerializeField] private Image enemyDisplay;
+    [SerializeField] private Sprite fire;
 
 
     public static event Action OnInventoryUpdated;
@@ -100,20 +103,44 @@ public class mainManager : MonoBehaviour
 
     public void DefeatEnemy()
     {
-        difficultyMultiplier += 0.1f; // Increase difficulty for next enemy
+        FindAnyObjectByType<generateLoot>().DropLoot(difficultyMultiplier);
+        Stage++;
+        difficultyMultiplier += 0.1f;
 
-        enemyType randomEnemy = possibleEnemies[UnityEngine.Random.Range(0, possibleEnemies.Count)];
-        enemyStats.setMaxHealth(randomEnemy.health * difficultyMultiplier);
-        enemyStats.setShield(randomEnemy.shield * difficultyMultiplier);
-        if (enemyDisplay != null)
+        if (Stage > 10)
         {
-            Image img = enemyDisplay.GetComponent<Image>();
-            if (img != null)
+            Debug.Log("Congratulations! You've defeated all enemies!");
+            return;
+        }
+        else if( Stage == 5)
+        {
+            enemyStats.setName("Rest Area");
+            if (enemyDisplay != null)
             {
-                img.sprite = randomEnemy.enemyIcon;
+                Image img = enemyDisplay.GetComponent<Image>();
+                if (img != null)
+                {
+                    img.sprite = fire;
+                }
             }
         }
-        enemyStats.currentHealth = enemyStats.maxHealth;
+        else
+        {
+            enemyType randomEnemy = possibleEnemies[UnityEngine.Random.Range(0, possibleEnemies.Count)];
+            enemyStats.setMaxHealth(randomEnemy.health * difficultyMultiplier);
+            enemyStats.setShield(randomEnemy.shield * difficultyMultiplier);
+            enemyStats.setName(randomEnemy.enemyName);
+            if (enemyDisplay != null)
+            {
+                Image img = enemyDisplay.GetComponent<Image>();
+                if (img != null)
+                {
+                    img.sprite = randomEnemy.enemyIcon;
+                }
+            }
+            enemyStats.currentHealth = enemyStats.maxHealth;
+        }
+        
     }
 
     public void updatePlayerStats()

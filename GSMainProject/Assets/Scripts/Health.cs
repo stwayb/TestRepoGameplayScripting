@@ -6,7 +6,7 @@ public class Health : MonoBehaviour
 {
     public PlayerStats playerStats;
     [SerializeField] private Slider healthBar;
-    [SerializeField] private TextMeshProUGUI healthText;
+    [SerializeField] public TextMeshProUGUI healthText;
     [SerializeField] private bool isPlayer;
 
     void Update()

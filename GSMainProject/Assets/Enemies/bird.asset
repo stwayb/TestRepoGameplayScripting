@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ff1e2dfcd54cfe4f9a72135369b9994, type: 3}
   m_Name: bird
   m_EditorClassIdentifier: 
-  enemyName: Man
-  health: 100
-  shield: 0
+  enemyName: Bird
+  health: 50
+  shield: 5
   enemyIcon: {fileID: 21300000, guid: 152dd7f171f21c54f8b843da5018f3b5, type: 3}

@@ -10,6 +10,8 @@ public class PlayerStats : MonoBehaviour
     public int attack;
     public Health health;
     [SerializeField] private Slider healthBar;
+    [SerializeField] public TextMeshProUGUI nameText;
+    
 
     public Shield shield;
     public bool isPlayer = true; // Flag to identify if this is the player or an enemy
@@ -75,7 +77,10 @@ public class PlayerStats : MonoBehaviour
     }
     public void setMaxHealth(float amount)
     {
-        healthBar.maxValue = (int)amount;
+        if (!isPlayer)
+        {
+            healthBar.maxValue = (int)amount;
+        }
         maxHealth = (int)amount;
     }
     public void setShield(float amount)
@@ -83,4 +88,9 @@ public class PlayerStats : MonoBehaviour
         shield.setShield((int)amount);
     }
 
+
+    public void setName(string name)
+    {
+        nameText.text = name;
+    }
 }
