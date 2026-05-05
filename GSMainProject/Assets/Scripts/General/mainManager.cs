@@ -3,6 +3,7 @@ using UnityEngine;
 using System;
 using UnityEngine.InputSystem.Composites;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class mainManager : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class mainManager : MonoBehaviour
     public float maxHealth = 100;
     public float atkDmg = 10;
     public float atkSpd = 1;
+    private float difficultyMultiplier = 1.0f;
 
     public PlayerStats playerStats;
     public PlayerStats enemyStats;
@@ -21,6 +23,7 @@ public class mainManager : MonoBehaviour
     public List<lootItem> equippedRings = new List<lootItem>();
 
     public List<enemyType> possibleEnemies;
+    [SerializeField] private Image enemyDisplay;
 
 
     public static event Action OnInventoryUpdated;
@@ -97,16 +100,17 @@ public class mainManager : MonoBehaviour
 
     public void DefeatEnemy()
     {
+        difficultyMultiplier += 0.1f; // Increase difficulty for next enemy
+
         enemyType randomEnemy = possibleEnemies[UnityEngine.Random.Range(0, possibleEnemies.Count)];
-        enemyStats.setMaxHealth(randomEnemy.health);
-        enemyStats.setShield(randomEnemy.shield);
-        GameObject enemyDisplay = GameObject.FindWithTag("EnemyDisplay");
+        enemyStats.setMaxHealth(randomEnemy.health * difficultyMultiplier);
+        enemyStats.setShield(randomEnemy.shield * difficultyMultiplier);
         if (enemyDisplay != null)
         {
-            SpriteRenderer sr = enemyDisplay.GetComponent<SpriteRenderer>();
-            if (sr != null)
+            Image img = enemyDisplay.GetComponent<Image>();
+            if (img != null)
             {
-                sr.sprite = randomEnemy.enemyIcon;
+                img.sprite = randomEnemy.enemyIcon;
             }
         }
         enemyStats.currentHealth = enemyStats.maxHealth;

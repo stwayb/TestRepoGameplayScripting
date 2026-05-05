@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class PlayerStats : MonoBehaviour
 {
@@ -7,6 +9,8 @@ public class PlayerStats : MonoBehaviour
     public int currentHealth;
     public int attack;
     public Health health;
+    [SerializeField] private Slider healthBar;
+
     public Shield shield;
     public bool isPlayer = true; // Flag to identify if this is the player or an enemy
     
@@ -38,14 +42,16 @@ public class PlayerStats : MonoBehaviour
     {
         decreaseHealth(amount);
         statusEffects.handleStatusEffects(damageType);
-        health.setHealth(currentHealth);
-        Debug.Log("Test Dummy took " + amount + " damage.");
         
         if (currentHealth <= 0)
         {
             currentHealth = 0;
             Debug.Log("TestDummy is dead");
+            mainManager.Instance.DefeatEnemy();
         }
+
+        health.setHealth(currentHealth);
+        Debug.Log("Test Dummy took " + amount + " damage.");
     }
 
     // Method to heal the player
@@ -69,6 +75,7 @@ public class PlayerStats : MonoBehaviour
     }
     public void setMaxHealth(float amount)
     {
+        healthBar.maxValue = (int)amount;
         maxHealth = (int)amount;
     }
     public void setShield(float amount)

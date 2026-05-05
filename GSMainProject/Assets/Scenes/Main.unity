@@ -3683,6 +3683,7 @@ MonoBehaviour:
   attack: 10
   health: {fileID: 789990186}
   shield: {fileID: 820448416}
+  isPlayer: 1
 --- !u!114 &1397605063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4217,6 +4218,7 @@ MonoBehaviour:
   attack: 10
   health: {fileID: 1226020317}
   shield: {fileID: 1413385036}
+  isPlayer: 0
 --- !u!114 &1579126095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5544,6 +5546,7 @@ MonoBehaviour:
   equippedWeapons: []
   equippedArmor: []
   equippedRings: []
+  possibleEnemies: []
 --- !u!4 &2007258924
 Transform:
   m_ObjectHideFlags: 0
@@ -5839,7 +5842,7 @@ GameObject:
   - component: {fileID: 2123297214}
   m_Layer: 0
   m_Name: Image
-  m_TagString: Untagged
+  m_TagString: EnemyDisplay
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
