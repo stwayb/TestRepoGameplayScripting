@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ff1e2dfcd54cfe4f9a72135369b9994, type: 3}
   m_Name: goblin
   m_EditorClassIdentifier: 
-  enemyName: Man
+  enemyName: Goblin
   health: 150
   shield: 0
   enemyIcon: {fileID: 21300000, guid: 7bedbeb426244764b8ed7b728319f476, type: 3}
