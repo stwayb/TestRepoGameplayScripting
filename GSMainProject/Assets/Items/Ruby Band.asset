@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72b2f47ceefc77a418caefc29329f71b, type: 3}
   m_Name: Ruby Band
   m_EditorClassIdentifier: 
-  baseName: Iron Sword
+  baseName: Ruby Band
   damage: 3
   attackSpeed: 1
   itemLevel: 12

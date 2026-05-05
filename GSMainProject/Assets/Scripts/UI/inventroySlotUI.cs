@@ -38,6 +38,7 @@ public class inventorySlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (eventData.button == PointerEventData.InputButton.Left)
         {
             HandleLeftClick();
+            tooltipManager.Hide();
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {
