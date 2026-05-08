@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     [SerializeField] private GameObject pauseMenu;
+    [SerializeField] private GameObject winMenu;
     private bool isPaused = false;
 
     public void PauseGame()
@@ -47,6 +48,12 @@ public class PauseMenu : MonoBehaviour
                 PauseGame();
             }
         }
+    }
+
+    public void winMenuDisplay()
+    {
+        winMenu.SetActive(true);
+        Time.timeScale = 0f;
     }
 }
 

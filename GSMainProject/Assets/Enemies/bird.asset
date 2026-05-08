@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: bird
   m_EditorClassIdentifier: 
   enemyName: Bird
-  health: 50
+  health: 40
   shield: 5
   enemyIcon: {fileID: 21300000, guid: 152dd7f171f21c54f8b843da5018f3b5, type: 3}

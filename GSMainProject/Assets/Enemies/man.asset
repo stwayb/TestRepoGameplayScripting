@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: man
   m_EditorClassIdentifier: 
   enemyName: Man
-  health: 100
+  health: 80
   shield: 2
   enemyIcon: {fileID: 21300000, guid: 3b7fa3b432246334c9868e784a13f1d0, type: 3}

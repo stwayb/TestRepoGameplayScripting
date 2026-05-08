@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Dagger
   m_EditorClassIdentifier: 
   baseName: Evil Dagger
-  damage: 2
+  damage: 6
   attackSpeed: 3
   itemLevel: 25
   itemType: Weapon

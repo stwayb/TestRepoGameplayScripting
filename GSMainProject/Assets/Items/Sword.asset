@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sword
   m_EditorClassIdentifier: 
   baseName: Iron Sword
-  damage: 3
+  damage: 4
   attackSpeed: 1
   itemLevel: 12
   itemType: Weapon

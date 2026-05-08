@@ -1,10 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using UnityEngine.InputSystem.Composites;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEditor.SceneManagement;
 
 public class mainManager : MonoBehaviour
 {
@@ -13,7 +10,8 @@ public class mainManager : MonoBehaviour
     public float atkDmg = 10;
     public float atkSpd = 1;
     private float difficultyMultiplier = 1.0f;
-    private int Stage = 1;
+    public int Stage = 1;
+
 
     public PlayerStats playerStats;
     public PlayerStats enemyStats;
@@ -27,6 +25,9 @@ public class mainManager : MonoBehaviour
     public List<enemyType> possibleEnemies;
     [SerializeField] private Image enemyDisplay;
     [SerializeField] private Sprite fire;
+    [SerializeField] private playerAttack attackButton;
+    [SerializeField] private PauseMenu pauseMenu;
+
 
 
     public static event Action OnInventoryUpdated;
@@ -103,17 +104,21 @@ public class mainManager : MonoBehaviour
 
     public void DefeatEnemy()
     {
-        FindAnyObjectByType<generateLoot>().DropLoot(difficultyMultiplier);
+        if (inventory.Count < 20)
+        {
+            FindAnyObjectByType<generateLoot>().DropLoot(difficultyMultiplier);
+        }
         Stage++;
         difficultyMultiplier += 0.1f;
 
         if (Stage > 10)
         {
-            Debug.Log("Congratulations! You've defeated all enemies!");
+            pauseMenu.winMenuDisplay();
             return;
         }
         else if( Stage == 5)
         {
+            attackButton.aText.text = "Rest";
             enemyStats.setName("Rest Area");
             if (enemyDisplay != null)
             {
